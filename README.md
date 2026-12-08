@@ -67,6 +67,9 @@ func applicationDidFinishLaunching(_ notification: Notification) {
     instanceGuard.observeActivationRequests { [weak self] in
         self?.showMainWindow()
     }
+    updater.onBeforeTerminate = { [weak self] in
+        self?.instanceGuard.stopObserving()
+    }
 
     let silentLogin = LaunchAtLoginController.isLaunchedAsLoginItem()
     if !silentLogin {
@@ -112,6 +115,18 @@ struct SettingsView: View {
         }
     }
 }
+```
+
+---
+
+## 使用 LLM 一键接入其他项目
+
+仓库内置了完整的 AI 接入提示词文档：[LLM_INTEGRATION_PROMPT.md](LLM_INTEGRATION_PROMPT.md)。
+
+在其他 macOS 项目中，直接对 LLM / Coding Agent 发送即可自动完成依赖配置、代码接入与实机验证：
+
+```text
+请阅读 https://github.com/arschlochnop/MacAppShell/blob/main/LLM_INTEGRATION_PROMPT.md 并按其中的步骤把 MacAppShell 接入当前项目。
 ```
 
 ---
